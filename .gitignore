@@ -3,3 +3,4 @@ data/*.db*
 uploads/*
 *.bak*
 .env
+hami-nepali-mobile/
