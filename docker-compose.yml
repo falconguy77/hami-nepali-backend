@@ -1,0 +1,13 @@
+services:
+  hami-nepali:
+    build: .
+    container_name: hami-nepali-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3011:3010"
+    environment:
+      - NODE_ENV=production
+      - PORT=3010
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads

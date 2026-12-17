@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hami Nepali Admin · Moderation &amp; Check-in</title>
+  <meta name="theme-color" content="#0b192c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --surface: #ffffff;
+      --surface-warm: #fcfbf9;
+      --himalaya: #0b192c;
+      --crimson: #dc143c;
+      --crimson-dark: #b00e2f;
+      --crimson-soft: #fff1f3;
+      --marigold-soft: #fef3c7;
+      --blue-nepal: #003893;
+      --blue-soft: #eff6ff;
+      --emerald: #047857;
+      --ink: #111827;
+      --text: #334155;
+      --muted: #64748b;
+      --border: #e7e2d8;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 8px rgba(11, 25, 44, 0.04);
+      --shadow-md: 0 12px 28px rgba(11, 25, 44, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .lungta-bar {
+      height: 4px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      width: 100%;
+    }
+    .lungta-bar span:nth-child(1) { background: #2563eb; }
+    .lungta-bar span:nth-child(2) { background: #f8fafc; }
+    .lungta-bar span:nth-child(3) { background: #dc143c; }
+    .lungta-bar span:nth-child(4) { background: #16a34a; }
+    .lungta-bar span:nth-child(5) { background: #eab308; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 25, 44, 0.96);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(11, 25, 44, 0.18);
+    }
+
+    .top-row {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--crimson), #990d29);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand { font-weight: 800; font-size: 1.05rem; display: block; line-height: 1.15; }
+    .brand-sub { font-size: 0.72rem; color: #cbd5e1; display: block; }
+
+    .controls-right { display: flex; align-items: center; gap: 8px; }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: #fff;
+      color: var(--himalaya);
+    }
+
+    .back-link {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      white-space: nowrap;
+    }
+
+    .wrap { max-width: 860px; margin: 0 auto; padding: 18px 16px 32px; }
+
+    .admin-hero {
+      background: linear-gradient(135deg, #0b192c 0%, #172e4f 60%, #5c1024 100%);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .admin-hero h1 { margin: 4px 0 2px; font-size: 1.25rem; font-weight: 800; }
+
+    .hero-badge {
+      display: inline-flex;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(217, 119, 6, 0.22);
+      border: 1px solid rgba(253, 230, 138, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .stat-val { font-size: 1.5rem; font-weight: 800; color: var(--himalaya); margin-top: 2px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h2 { margin: 0 0 4px; font-size: 1.1rem; font-weight: 800; }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    input, select {
+      font: inherit;
+      font-size: 0.92rem;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn.approve { background: linear-gradient(135deg, var(--emerald), #065f46); }
+
+    .pill {
+      display: inline-flex;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+    .pill.news { background: var(--blue-soft); color: var(--blue-nepal); }
+    .pill.city { background: #f1f5f9; color: #334155; }
+    .pill.admin { background: var(--marigold-soft); color: #92400e; }
+
+    .sub-card {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 10px;
+    }
+
+    .user-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .user-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .status-box { margin-top: 10px; font-weight: 700; font-size: 0.9rem; }
+  </style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<style id="hami-mobile-fix">
+  html, body {
+    touch-action: manipulation;
+    overscroll-behavior-y: none;
+    padding-top: env(safe-area-inset-top);
+  }
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+  #hami-back-btn {
+    position: fixed;
+    bottom: 18px;
+    left: 14px;
+    z-index: 99999;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(15, 23, 42, 0.88);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    display: none;
+  }
+</style>
+<script id="hami-back-script">
+  (function () {
+    function syncBackBtn() {
+      var btn = document.getElementById("hami-back-btn");
+      if (!btn) return;
+      var canGoBack = window.history.length > 1 && window.location.pathname !== "/";
+      btn.style.display = canGoBack ? "inline-flex" : "none";
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      if (!document.getElementById("hami-back-btn")) {
+        var btn = document.createElement("button");
+        btn.id = "hami-back-btn";
+        btn.type = "button";
+        btn.textContent = "← Back";
+        btn.onclick = function () {
+          if (window.history.length > 1) {
+            window.history.back();
+          } else {
+            window.location.href = "/";
+          }
+        };
+        document.body.appendChild(btn);
+      }
+      syncBackBtn();
+      setInterval(syncBackBtn, 600);
+    });
+  })();
+</script>
+  <link rel="icon" href="/logo.jpeg">
+  <link rel="apple-touch-icon" href="/logo.jpeg">
+</head>
+<body>
+  <header>
+    <div class="lungta-bar"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="top-row">
+      <div class="brand-wrap">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M2 19L9.5 7L14.5 14.5L17.5 10L22 19H2Z" fill="#ffffff"/>
+            <circle cx="17.5" cy="5.5" r="2" fill="#fde68a"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand">Hami Nepali Admin</span>
+          <span class="brand-sub" data-i18n="subTag">Moderation · Check-in · Members</span>
+        </div>
+      </div>
+
+      <div class="controls-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn active" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="ne">नेपाली</button>
+        </div>
+        <a href="/" class="back-link" data-i18n="backApp">← App</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="admin-hero">
+      <span class="hero-badge" data-i18n="controlCenter">Control Center</span>
+      <h1 data-i18n="heroTitle">Community-Verwaltung</h1>
+      <div id="adminGate" style="font-size:0.88rem;color:#cbd5e1;">Prüfe Admin-Session...</div>
+    </div>
+
+    <div id="adminPanel" style="display:none;">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="statPending">Offene Beiträge</div>
+          <div class="stat-val" id="statPendingVal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="statMembers">Mitglieder</div>
+          <div class="stat-val" id="statUsersVal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="statAdmins">Admins &amp; Tier 2</div>
+          <div class="stat-val" id="statVerifiedVal">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="checkinTitle">Ticket-Check-in am Einlass</h2>
+        <p class="meta" data-i18n="checkinSub">Ticket-Code eingeben, um den Gast einzuchecken und Doppel-Einlass zu verhindern.</p>
+        <form id="checkinForm" class="row">
+          <input id="ticketCodeInput" placeholder="z. B. HNDE-1A2B3C4D" style="flex:1;min-width:210px;text-transform:uppercase;font-family:monospace;font-weight:700;" required>
+          <button type="submit" class="btn" data-i18n="checkinBtn">Einchecken</button>
+        </form>
+        <div id="checkinResult" class="status-box"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="pendingTitle">Offene Beiträge zur Prüfung</h2>
+        <p class="meta" data-i18n="pendingSub">Eingereichte Events und News vor der Veröffentlichung prüfen.</p>
+        <div id="pendingList" class="meta">Lade...</div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="photoModTitle">Offene Archiv-Fotos zur Prüfung</h2>
+        <p class="meta" data-i18n="photoModSub">Hochgeladene Event- und Community-Fotos freigeben oder löschen.</p>
+        <div id="pendingPhotoList" class="meta">Lade...</div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="usersTitle">Mitglieder, Rollen &amp; Tier-Stufen</h2>
+        <p class="meta" data-i18n="usersSub">Admin-Rechte oder Verified-Status für Organisatoren verwalten.</p>
+        <div id="userList" class="meta">Lade...</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const I18N = {
+      de: {
+        subTag: "Moderation · Check-in · Mitglieder",
+        backApp: "← Zur App",
+        controlCenter: "Admin Control Center",
+        heroTitle: "Hami Nepali Verwaltung",
+        loginFirst: 'Bitte erst <a href="/" style="color:#fde68a;">in der Haupt-App einloggen</a>.',
+        noAccess: "Eingeloggt als {name} (Rolle: {role}). Kein Admin-Zugriff.",
+        adminActive: "Admin aktiv: {name}",
+        statPending: "Offene Beiträge",
+        statMembers: "Mitglieder",
+        statAdmins: "Admins / Tier 2",
+        checkinTitle: "Ticket-Check-in am Einlass",
+        checkinSub: "Ticket-Code eingeben, um den Gast einzuchecken und Doppel-Einlass zu verhindern.",
+        checkinBtn: "Einchecken",
+        pendingTitle: "Offene Beiträge zur Prüfung",
+        pendingSub: "Eingereichte Events und News vor der Veröffentlichung prüfen.",
+        noPending: "Keine offenen Beiträge vorhanden.",
+        photoModTitle: "Offene Archiv-Fotos zur Prüfung",
+        photoModSub: "Hochgeladene Event- und Community-Fotos freigeben oder löschen.",
+        noPhotos: "Keine offenen Fotos vorhanden.",
+        deleteBtn: "Löschen",
+        byAuthor: "Von",
+        approveBtn: "Freigeben",
+        rejectBtn: "Ablehnen",
+        usersTitle: "Mitglieder, Rollen & Tier-Stufen",
+        usersSub: "Admin-Rechte oder Verified-Status für Organisatoren verwalten."
+      },
+      en: {
+        subTag: "Moderation · Check-in · Members",
+        backApp: "← Back to App",
+        controlCenter: "Admin Control Center",
+        heroTitle: "Hami Nepali Management",
+        loginFirst: 'Please <a href="/" style="color:#fde68a;">log in on the main app</a> first.',
+        noAccess: "Logged in as {name} (role: {role}). No admin access.",
+        adminActive: "Admin active: {name}",
+        statPending: "Pending Posts",
+        statMembers: "Members",
+        statAdmins: "Admins / Tier 2",
+        checkinTitle: "Door Ticket Check-in",
+        checkinSub: "Enter a guest ticket code to check them in and prevent duplicate entry.",
+        checkinBtn: "Check In",
+        pendingTitle: "Pending Submissions",
+        pendingSub: "Review member-submitted events and news before publishing.",
+        noPending: "No pending submissions right now.",
+        photoModTitle: "Pending Archive Photos",
+        photoModSub: "Approve or remove uploaded community photos.",
+        noPhotos: "No pending photos right now.",
+        deleteBtn: "Delete",
+        byAuthor: "By",
+        approveBtn: "Approve",
+        rejectBtn: "Reject",
+        usersTitle: "Members, Roles & Tiers",
+        usersSub: "Manage admin permissions and Tier 2 verified organizer status."
+      },
+      ne: {
+        subTag: "समीक्षा · चेक-इन · सदस्यहरू",
+        backApp: "← मुख्य एपमा",
+        controlCenter: "एडमिन कन्ट्रोल सेन्टर",
+        heroTitle: "हामी नेपाली व्यवस्थापन",
+        loginFirst: 'कृपया पहिले <a href="/" style="color:#fde68a;">मुख्य एपमा लगइन</a> गर्नुहोस्।',
+        noAccess: "{name} को रूपमा लगइन (भूमिका: {role})। एडमिन पहुँच छैन।",
+        adminActive: "एडमिन सक्रिय: {name}",
+        statPending: "बाँकी पोस्टहरू",
+        statMembers: "सदस्यहरू",
+        statAdmins: "एडमिन / Tier 2",
+        checkinTitle: "प्रवेशद्वार टिकट चेक-इन",
+        checkinSub: "पाहुनालाई चेक-इन गर्न टिकट कोड राख्नुहोस्।",
+        checkinBtn: "चेक-इन",
+        pendingTitle: "समीक्षाको लागि बाँकी पोस्टहरू",
+        pendingSub: "सार्वजनिक गर्नुअघि सदस्यहरूले पठाएका कार्यक्रम र समाचार जाँच गर्नुहोस्।",
+        noPending: "समीक्षाको लागि कुनै बाँकी पोस्ट छैन।",
+        photoModTitle: "समीक्षाको लागि बाँकी फोटोहरू",
+        photoModSub: "अपलोड गरिएका सामुदायिक फोटो स्वीकृत वा मेटाउनुहोस्।",
+        noPhotos: "समीक्षाको लागि कुनै बाँकी फोटो छैन।",
+        deleteBtn: "मेटाउनुहोस्",
+        byAuthor: "पठाउने",
+        approveBtn: "स्वीकृत गर्नुहोस्",
+        rejectBtn: "अस्वीकार गर्नुहोस्",
+        usersTitle: "सदस्य, भूमिका र Tier स्तर",
+        usersSub: "एडमिन अधिकार वा Verified Organiser स्तर व्यवस्थापन गर्नुहोस्।"
+      }
+    };
+
+    let currentLang = localStorage.getItem('hn_lang') || 'de';
+    if (!I18N[currentLang]) currentLang = 'de';
+    let cachedOverview = null;
+    let currentMe = null;
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.de[key] || key;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('hn_lang', lang);
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+      if (currentMe) {
+        if (currentMe.role === 'admin') {
+          document.getElementById('adminGate').textContent = t('adminActive').replace('{name}', currentMe.full_name);
+        } else {
+          document.getElementById('adminGate').textContent = t('noAccess').replace('{name}', currentMe.full_name).replace('{role}', currentMe.role);
+        }
+      }
+      if (cachedOverview) {
+        renderPending(cachedOverview.pendingPosts || []);
+        renderPendingPhotos(cachedOverview.pendingPhotos || []);
+        renderUsers(cachedOverview.users || []);
+      }
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
+    async function loadAdmin() {
+      applyLanguage(currentLang);
+      const meRes = await fetch('/api/me');
+      const meData = await meRes.json();
+      currentMe = meData.user;
+
+      if (!currentMe) {
+        document.getElementById('adminGate').innerHTML = t('loginFirst');
+        return;
+      }
+      if (currentMe.role !== 'admin') {
+        document.getElementById('adminGate').textContent = t('noAccess').replace('{name}', currentMe.full_name).replace('{role}', currentMe.role);
+        return;
+      }
+
+      document.getElementById('adminGate').textContent = t('adminActive').replace('{name}', currentMe.full_name);
+      document.getElementById('adminPanel').style.display = 'block';
+
+      const res = await fetch('/api/admin/overview');
+      cachedOverview = await res.json();
+      const pending = cachedOverview.pendingPosts || [];
+      const photos = cachedOverview.pendingPhotos || [];
+      const users = cachedOverview.users || [];
+
+      document.getElementById('statPendingVal').textContent = pending.length + photos.length;
+      document.getElementById('statUsersVal').textContent = users.length;
+      document.getElementById('statVerifiedVal').textContent = users.filter(u => u.role === 'admin' || u.tier === 2).length;
+
+      renderPending(pending);
+      renderPendingPhotos(photos);
+      renderUsers(users);
+    }
+
+    function renderPending(posts) {
+      const box = document.getElementById('pendingList');
+      if (!posts.length) {
+        box.innerHTML = `<div class="meta">${esc(t('noPending'))}</div>`;
+        return;
+      }
+      box.innerHTML = posts.map(p => `
+        <div class="sub-card">
+          <div style="margin-bottom:6px;">
+            <span class="pill ${p.type === 'news' ? 'news' : ''}">${esc(p.type.toUpperCase())}</span>
+            <span class="pill city">${esc(p.city)}</span>
+          </div>
+          <strong style="font-size:1.02rem;">${esc(p.title)}</strong>
+          <div class="meta" style="margin-top:3px;">${esc(t('byAuthor'))}: ${esc(p.author_name || 'Member')} ${p.event_date ? '· 📅 ' + esc(p.event_date) : ''} ${p.venue ? '· 📍 ' + esc(p.venue) : ''}</div>
+          <p style="margin:6px 0 12px;color:var(--text);font-size:0.92rem;">${esc(p.summary)}</p>
+          <div class="row">
+            <button class="btn approve" onclick="decidePost(${p.id}, 'approved')">${esc(t('approveBtn'))}</button>
+            <button class="btn" onclick="decidePost(${p.id}, 'rejected')">${esc(t('rejectBtn'))}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function decidePost(id, status) {
+      await fetch(`/api/admin/posts/${id}/decision`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      loadAdmin();
+    }
+
+    function renderPendingPhotos(photos) {
+      const box = document.getElementById('pendingPhotoList');
+      if (!photos.length) {
+        box.innerHTML = `<div class="meta">${esc(t('noPhotos'))}</div>`;
+        return;
+      }
+      box.innerHTML = photos.map(ph => `
+        <div class="sub-card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+          <img src="${esc(ph.image_url)}" style="width:110px;height:82px;object-fit:cover;border-radius:10px;">
+          <div style="flex:1;min-width:180px;">
+            <span class="pill city">${esc(ph.city)}</span>
+            <div style="font-weight:700;margin-top:4px;">${esc(ph.caption)}</div>
+            <div class="meta" style="margin:2px 0 8px;">${esc(t('byAuthor'))}: ${esc(ph.uploader_name || 'Member')}</div>
+            <div class="row">
+              <button class="btn approve" onclick="decidePhoto(${ph.id}, 'approved')">${esc(t('approveBtn'))}</button>
+              <button class="btn" onclick="decidePhoto(${ph.id}, 'rejected')">${esc(t('deleteBtn'))}</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function decidePhoto(id, status) {
+      await fetch(`/api/admin/archive/${id}/decision`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      loadAdmin();
+    }
+
+    function renderUsers(users) {
+      const box = document.getElementById('userList');
+      box.innerHTML = users.map(u => `
+        <div class="user-row">
+          <div>
+            <strong>${esc(u.full_name)}</strong>
+            ${u.role === 'admin' ? '<span class="pill admin" style="margin-left:6px;">Admin</span>' : ''}
+            <div class="meta" style="margin:2px 0 0;">${esc(u.email)} · ${esc(u.city)}</div>
+          </div>
+          <div class="row">
+            <select onchange="setRole(${u.id}, this.value)" style="width:auto;padding:7px 10px;font-size:0.84rem;">
+              <option value="member" ${u.role === 'member' ? 'selected' : ''}>Member</option>
+              <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
+            </select>
+            <select onchange="setTier(${u.id}, this.value)" style="width:auto;padding:7px 10px;font-size:0.84rem;">
+              <option value="1" ${u.tier === 1 ? 'selected' : ''}>Tier 1</option>
+              <option value="2" ${u.tier === 2 ? 'selected' : ''}>Tier 2 · Verified</option>
+            </select>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function setRole(id, role) {
+      const res = await fetch(`/api/admin/users/${id}/role`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role })
+      });
+      const data = await res.json();
+      if (!res.ok) alert(data.error || 'Error');
+      loadAdmin();
+    }
+
+    async function setTier(id, tier) {
+      await fetch(`/api/admin/users/${id}/tier`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tier: Number(tier) })
+      });
+      loadAdmin();
+    }
+
+    document.getElementById('checkinForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('ticketCodeInput').value.trim();
+      const res = await fetch('/api/admin/tickets/checkin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ticket_code: code })
+      });
+      const data = await res.json();
+      const out = document.getElementById('checkinResult');
+      out.style.color = res.ok ? 'var(--emerald)' : 'var(--crimson)';
+      out.textContent = data.message || data.error;
+      if (res.ok) document.getElementById('ticketCodeInput').value = '';
+    });
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    loadAdmin();
+  </script>
+
+<section id="adminInboxSection" style="max-width:960px;margin:24px auto;padding:16px;background:#fff;border-radius:14px;border:1px solid #e5e7eb;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <h2 style="margin:0;font-size:18px;">💬 User Support Inbox</h2>
+    <button type="button" onclick="loadAdminThreads()" style="padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;">Refresh</button>
+  </div>
+  <div style="display:grid;grid-template-columns:260px 1fr;gap:14px;min-height:280px;">
+    <div id="adminThreadList" style="border-right:1px solid #e5e7eb;padding-right:10px;overflow-y:auto;">Loading threads...</div>
+    <div style="display:flex;flex-direction:column;">
+      <div id="adminChatThread" style="flex:1;overflow-y:auto;max-height:300px;padding:10px;background:#f8fafc;border-radius:10px;">Select a user on the left to read and reply.</div>
+      <form onsubmit="sendAdminReply(event)" style="display:flex;gap:8px;margin-top:10px;">
+        <input id="adminReplyInput" placeholder="Reply to selected user..." style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;">
+        <button type="submit" style="padding:8px 14px;border:none;border-radius:8px;background:#0f766e;color:#fff;font-weight:600;cursor:pointer;">Reply</button>
+      </form>
+    </div>
+  </div>
+</section>
+<script id="hami-admin-inbox-script">
+let selectedSupportUserId = null;
+async function loadAdminThreads() {
+  const list = document.getElementById("adminThreadList");
+  const r = await fetch("/api/admin/messages");
+  if (!r.ok) { list.innerHTML = "Admin login required."; return; }
+  const data = await r.json();
+  const threads = data.threads || [];
+  if (!threads.length) { list.innerHTML = "No user messages yet."; return; }
+  list.innerHTML = threads.map(t =>
+    '<div onclick="openAdminThread(' + t.user_id + ')" style="padding:8px;border-radius:8px;cursor:pointer;margin-bottom:6px;background:' +
+    (selectedSupportUserId === t.user_id ? '#e0f2fe' : '#f8fafc') + ';">' +
+    '<strong>' + (t.full_name || t.email) + '</strong>' +
+    (t.unread_count > 0 ? ' <span style="background:#dc2626;color:#fff;border-radius:999px;padding:1px 6px;font-size:11px;">' + t.unread_count + '</span>' : '') +
+    '<div style="font-size:12px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (t.last_message || '') + '</div></div>'
+  ).join("");
+}
+async function openAdminThread(uid) {
+  selectedSupportUserId = uid;
+  await loadAdminThreads();
+  const box = document.getElementById("adminChatThread");
+  const r = await fetch("/api/admin/messages/" + uid);
+  if (!r.ok) return;
+  const data = await r.json();
+  box.innerHTML = (data.messages || []).map(m =>
+    '<div style="margin-bottom:8px;padding:8px 10px;border-radius:10px;background:' + (m.sender_role === 'admin' ? '#0f766e;color:#fff;margin-left:40px' : '#fff;border:1px solid #e2e8f0;margin-right:40px') + ';">' +
+    '<div style="font-size:11px;opacity:0.8;">' + m.sender_role.toUpperCase() + ' · ' + m.created_at + '</div>' +
+    '<div>' + m.message + '</div></div>'
+  ).join("");
+  box.scrollTop = box.scrollHeight;
+}
+async function sendAdminReply(ev) {
+  ev.preventDefault();
+  if (!selectedSupportUserId) return alert("Select a user thread first.");
+  const inp = document.getElementById("adminReplyInput");
+  const msg = inp.value.trim();
+  if (!msg) return;
+  const r = await fetch("/api/admin/messages/" + selectedSupportUserId, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: msg })
+  });
+  if (r.ok) {
+    inp.value = "";
+    await openAdminThread(selectedSupportUserId);
+  }
+}
+document.addEventListener("DOMContentLoaded", loadAdminThreads);
+</script>
+
+
+<section id="hamiDoorScannerCard" style="max-width:520px;margin:20px auto;padding:16px;background:#fff;border:1px solid #cbd5e1;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.06);">
+  <h3 style="margin:0 0 8px;font-size:17px;">🎟️ Event Door QR Scanner</h3>
+  <p style="margin:0 0 12px;font-size:12px;color:#475569;">Scan attendee QR code with camera or enter ticket code (e.g. NPDE-...).</p>
+  <div style="display:flex;gap:8px;margin-bottom:10px;">
+    <input id="manualTicketCodeInput" type="text" placeholder="NPDE-XXXXXXXX" style="flex:1;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-family:monospace;">
+    <button type="button" id="manualCheckinBtn" style="padding:9px 14px;border:none;border-radius:8px;background:#0f766e;color:#fff;font-weight:700;cursor:pointer;">Check In</button>
+    <button type="button" id="startCamScanBtn" style="padding:9px 12px;border:1px solid #0f766e;border-radius:8px;background:#f0fdfa;color:#0f766e;font-weight:700;cursor:pointer;">📷 Camera</button>
+  </div>
+  <div id="adminQrReader" style="width:100%;max-width:340px;margin:0 auto;"></div>
+  <div id="adminScanResult" style="margin-top:10px;padding:10px;border-radius:10px;font-size:13px;font-weight:700;text-align:center;display:none;"></div>
+</section>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script id="hami-admin-qr-scanner">
+(function() {
+  async function verifyCode(rawCode) {
+    const box = document.getElementById("adminScanResult");
+    box.style.display = "block";
+    box.style.background = "#f1f5f9";
+    box.style.color = "#334155";
+    box.textContent = "Checking ticket...";
+
+    const r = await fetch("/api/tickets/checkin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: rawCode })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (d.ok) {
+      box.style.background = "#dcfce7";
+      box.style.color = "#166534";
+      box.textContent = "✅ " + (d.message || "VALID") + (d.ticket && d.ticket.event_title ? " · " + d.ticket.event_title : "");
+    } else {
+      box.style.background = "#fee2e2";
+      box.style.color = "#991b1b";
+      box.textContent = "❌ " + (d.status || "ERROR") + ": " + (d.message || "Invalid ticket");
+    }
+  }
+
+  document.getElementById("manualCheckinBtn").addEventListener("click", () => {
+    const val = document.getElementById("manualTicketCodeInput").value.trim();
+    if (val) verifyCode(val);
+  });
+
+  let scannerStarted = false;
+  document.getElementById("startCamScanBtn").addEventListener("click", () => {
+    if (scannerStarted || typeof Html5QrcodeScanner === "undefined") return;
+    scannerStarted = true;
+    let lock = false;
+    const scanner = new Html5QrcodeScanner("adminQrReader", { fps: 10, qrbox: 220 });
+    scanner.render(async (decodedText) => {
+      if (lock) return;
+      lock = true;
+      await verifyCode(decodedText);
+      setTimeout(() => { lock = false; }, 2200);
+    });
+  });
+})();
+</script>
+
+
+<section id="hamiAdminDealsCard" style="max-width:720px;margin:20px auto;padding:18px;background:#fff;border:1px solid #cbd5e1;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.06);">
+  <h3 style="margin:0 0 10px;font-size:17px;">🎁 Manage Partner Discount Codes (Steps 3 & 4)</h3>
+  <form id="adminCreateDealForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:14px;">
+    <input name="partner_name" placeholder="Partner Name (e.g. Momo Express)" required style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;">
+    <select name="category" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;">
+      <option value="restaurant">Restaurant</option>
+      <option value="food_truck">Food Truck</option>
+      <option value="online_market">Online Market</option>
+    </select>
+    <input name="city" placeholder="City (e.g. Berlin / Online)" value="Berlin" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;">
+    <input name="promo_code" placeholder="Promo Code (e.g. HAMI10)" required style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;text-transform:uppercase;">
+    <input name="discount_label" placeholder="Offer (e.g. 10% OFF or Free Momo)" required style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;">
+    <input name="expires_at" type="date" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;">
+    <input name="max_uses" type="number" min="1" placeholder="Max Claims (optional)" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;">
+    <input name="terms" placeholder="Terms (e.g. Min order 15 EUR)" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;">
+    <button type="submit" style="padding:9px 14px;border:none;border-radius:8px;background:#0f766e;color:#fff;font-weight:700;cursor:pointer;">+ Add Partner Deal</button>
+  </form>
+  <div id="adminDealsReportList" style="font-size:13px;color:#334155;"></div>
+</section>
+
+<script id="hami-admin-deals-script">
+(function() {
+  async function loadDealReport() {
+    const box = document.getElementById("adminDealsReportList");
+    if (!box) return;
+    const r = await fetch("/api/admin/deals/report");
+    if (!r.ok) return;
+    const rows = await r.json();
+    if (!rows.length) {
+      box.innerHTML = "<div style='color:#64748b;'>No partner deals created yet.</div>";
+      return;
+    }
+    box.innerHTML = "<table style='width:100%;border-collapse:collapse;font-size:12px;'>" +
+      "<tr style='text-align:left;border-bottom:1px solid #e2e8f0;'><th>Partner</th><th>Category</th><th>Code</th><th>Offer</th><th>Claims</th></tr>" +
+      rows.map(d => `<tr style='border-bottom:1px solid #f1f5f9;'>
+        <td style='padding:6px 4px;font-weight:700;'>${window.hamiEsc(d.partner_name)}</td>
+        <td>${window.hamiEsc(d.category)}</td>
+        <td><code>${window.hamiEsc(d.promo_code)}</code></td>
+        <td>${window.hamiEsc(d.discount_label)}</td>
+        <td style='font-weight:700;color:#0f766e;'>${d.total_claims}${d.max_uses ? " / " + d.max_uses : ""}</td>
+      </tr>`).join("") + "</table>";
+  }
+
+  const form = document.getElementById("adminCreateDealForm");
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const body = Object.fromEntries(fd.entries());
+      const r = await fetch("/api/admin/deals", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      if (r.ok) {
+        form.reset();
+        loadDealReport();
+      } else {
+        const d = await r.json().catch(() => ({}));
+        alert(d.error || "Could not create deal");
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadDealReport);
+  } else {
+    loadDealReport();
+  }
+})();
+</script>
+
+
+<style id="hami-premium-admin-style">
+  #hamiAdminShell {
+    max-width: 980px;
+    margin: 24px auto;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .hami-admin-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .hami-admin-tab {
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .hami-admin-tab.active {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: #ffffff;
+  }
+  .hami-admin-panel { display: none; }
+  .hami-admin-panel.active { display: block; }
+  .hami-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .hami-form-grid input, .hami-form-grid select {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 13px;
+    background: #fff;
+  }
+</style>
+
+<section id="hamiAdminShell" aria-label="Admin Operations Console">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+    <div>
+      <h2 style="margin:0;font-size:21px;color:#0f172a;">⚡ Hami Nepali Admin Studio</h2>
+      <div style="font-size:12px;color:#64748b;">Organized controls for moderation, door tickets, and per-website discount codes</div>
+    </div>
+  </div>
+
+  <div class="hami-admin-tabs" role="tablist">
+    <button type="button" class="hami-admin-tab active" data-tab="overview">📋 Overview & Moderation</button>
+    <button type="button" class="hami-admin-tab" data-tab="tickets">🎟️ Tickets & QR Scanner</button>
+    <button type="button" class="hami-admin-tab" data-tab="perks">🎁 Perks & Website Codes</button>
+  </div>
+
+  <div id="hamiTab-overview" class="hami-admin-panel active">
+    <div id="hamiLegacyAdminSlot" style="padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;font-size:13px;color:#475569;">
+      Existing moderation & user controls remain active above or in this workspace.
+    </div>
+  </div>
+
+  <div id="hamiTab-tickets" class="hami-admin-panel">
+    <div id="hamiTicketScannerMount"></div>
+  </div>
+
+  <div id="hamiTab-perks" class="hami-admin-panel">
+    <form id="hamiPerksCodeForm" class="hami-form-grid">
+      <input name="partner_name" placeholder="Partner / Brand Name *" required>
+      <input name="website_url" type="url" placeholder="Partner Website (https://...)">
+      <select name="category">
+        <option value="restaurant">🍽️ Restaurant</option>
+        <option value="food_truck">🚚 Food Truck</option>
+        <option value="online_market">🛒 Online Market</option>
+      </select>
+      <input name="city" placeholder="City / Region" value="Berlin">
+      <input name="promo_code" placeholder="Explicit Code (e.g. MOMO15) *" required style="text-transform:uppercase;font-weight:700;">
+      <input name="discount_label" placeholder="Offer (e.g. 15% Off Order) *" required>
+      <input name="expires_at" type="date" title="Expiration date">
+      <input name="max_uses" type="number" min="1" placeholder="Max Claims (optional)">
+      <input name="terms" placeholder="Terms (e.g. Valid on orders 20 EUR+)">
+      <button type="submit" style="padding:10px 16px;border:none;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;font-size:13px;cursor:pointer;">+ Create Website Code</button>
+    </form>
+    <div id="hamiPerksStatusMsg" style="font-size:12px;margin-bottom:10px;font-weight:600;"></div>
+    <div id="hamiAdminPerksTableWrap" style="overflow-x:auto;"></div>
+  </div>
+</section>
+
+<script id="hami-premium-admin-script">
+(function() {
+  // Move existing scanner card into Tickets tab if present
+  const scannerCard = document.getElementById("hamiDoorScannerCard");
+  const scannerMount = document.getElementById("hamiTicketScannerMount");
+  if (scannerCard && scannerMount && !scannerMount.contains(scannerCard)) {
+    scannerMount.appendChild(scannerCard);
+  }
+
+  document.querySelectorAll(".hami-admin-tab").forEach(tabBtn => {
+    tabBtn.addEventListener("click", () => {
+      const target = tabBtn.getAttribute("data-tab");
+      document.querySelectorAll(".hami-admin-tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".hami-admin-panel").forEach(p => p.classList.remove("active"));
+      tabBtn.classList.add("active");
+      const panel = document.getElementById("hamiTab-" + target);
+      if (panel) panel.classList.add("active");
+      if (target === "perks") refreshAdminPerksTable();
+    });
+  });
+
+  async function refreshAdminPerksTable() {
+    const wrap = document.getElementById("hamiAdminPerksTableWrap");
+    if (!wrap) return;
+    const r = await fetch("/api/admin/deals/report");
+    if (!r.ok) return;
+    const rows = await r.json().catch(() => []);
+    if (!rows.length) {
+      wrap.innerHTML = "<div style='color:#64748b;font-size:13px;'>No partner website codes created yet.</div>";
+      return;
+    }
+    wrap.innerHTML = `
+      <table style="width:100%;border-collapse:collapse;font-size:12px;">
+        <thead>
+          <tr style="text-align:left;border-bottom:2px solid #e2e8f0;color:#475569;">
+            <th style="padding:8px 6px;">Partner</th>
+            <th style="padding:8px 6px;">Website</th>
+            <th style="padding:8px 6px;">Type</th>
+            <th style="padding:8px 6px;">Code</th>
+            <th style="padding:8px 6px;">Offer</th>
+            <th style="padding:8px 6px;">Claims</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(d => `
+            <tr style="border-bottom:1px solid #f1f5f9;">
+              <td style="padding:8px 6px;font-weight:700;color:#0f172a;">${window.hamiEsc(d.partner_name)}</td>
+              <td style="padding:8px 6px;">${d.website_url ? `<a href="${window.hamiEsc(window.hamiSafeUrl(d.website_url))}" target="_blank" style="color:#0f766e;">${window.hamiEsc(window.hamiSafeUrl(d.website_url))}</a>` : "-"}</td>
+              <td style="padding:8px 6px;">${window.hamiEsc(d.category)}</td>
+              <td style="padding:8px 6px;"><code>${window.hamiEsc(d.promo_code)}</code></td>
+              <td style="padding:8px 6px;font-weight:600;color:#b45309;">${window.hamiEsc(d.discount_label)}</td>
+              <td style="padding:8px 6px;font-weight:700;color:#0f766e;">${d.total_claims}${d.max_uses ? " / " + d.max_uses : ""}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+  }
+
+  const form = document.getElementById("hamiPerksCodeForm");
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById("hamiPerksStatusMsg");
+      msgEl.textContent = "Saving partner code...";
+      msgEl.style.color = "#475569";
+      const payload = Object.fromEntries(new FormData(form).entries());
+      const r = await fetch("/api/admin/deals", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await r.json().catch(() => ({}));
+      if (r.ok) {
+        form.reset();
+        msgEl.textContent = "✅ Created explicit code " + (data.deal ? data.deal.promo_code : "");
+        msgEl.style.color = "#15803d";
+        refreshAdminPerksTable();
+      } else {
+        msgEl.textContent = "❌ " + (data.error || "Could not save partner code");
+        msgEl.style.color = "#dc2626";
+      }
+    });
+  }
+
+  refreshAdminPerksTable();
+})();
+</script>
+
+
+<script id="hami-admin-points-tab-script">
+(function() {
+  const tabsBar = document.querySelector(".hami-admin-tabs");
+  const shell = document.getElementById("hamiAdminShell");
+  if (!tabsBar || !shell || document.getElementById("hamiTab-points")) return;
+
+  const tabBtn = document.createElement("button");
+  tabBtn.type = "button";
+  tabBtn.className = "hami-admin-tab";
+  tabBtn.setAttribute("data-tab", "points");
+  tabBtn.textContent = "🏆 Points & Rewards";
+  tabsBar.appendChild(tabBtn);
+
+  const panel = document.createElement("div");
+  panel.id = "hamiTab-points";
+  panel.className = "hami-admin-panel";
+  panel.innerHTML = `
+    <h4 style="margin:0 0 8px;font-size:15px;color:#0f172a;">Create Point-Redeemable Reward</h4>
+    <form id="hamiCreatePointRewardForm" class="hami-form-grid">
+      <input name="title" placeholder="Reward Title (e.g. €5 Event Discount) *" required>
+      <input name="reward_value" placeholder="Value Label (e.g. €5 OFF) *" required>
+      <input name="points_cost" type="number" min="1" placeholder="Points Cost (e.g. 500) *" required>
+      <input name="partner_name" placeholder="Partner Name (optional)">
+      <input name="website_url" type="url" placeholder="Partner Website (optional)">
+      <input name="stock" type="number" min="1" placeholder="Max Stock (optional)">
+      <input name="terms" placeholder="Terms (e.g. Valid at event check-in)">
+      <button type="submit" style="padding:10px 14px;border:none;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;cursor:pointer;">+ Add Point Reward</button>
+    </form>
+
+    <h4 style="margin:14px 0 8px;font-size:15px;color:#0f172a;">Grant Bonus Points to Member</h4>
+    <form id="hamiGrantPointsForm" class="hami-form-grid">
+      <input name="user_identifier" placeholder="User Email or ID *" required>
+      <input name="points" type="number" min="1" placeholder="Points to Grant (e.g. 200) *" required>
+      <input name="note" placeholder="Reason (e.g. Volunteer Bonus)">
+      <button type="submit" style="padding:10px 14px;border:none;border-radius:10px;background:#0f172a;color:#fff;font-weight:700;cursor:pointer;">Grant Points</button>
+    </form>
+    <div id="hamiAdminPointsStatus" style="font-size:12px;font-weight:700;margin-bottom:10px;"></div>
+    <div id="hamiAdminPointsReport" style="font-size:12px;overflow-x:auto;"></div>
+  `;
+  shell.appendChild(panel);
+
+  tabBtn.addEventListener("click", () => {
+    document.querySelectorAll(".hami-admin-tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".hami-admin-panel").forEach(p => p.classList.remove("active"));
+    tabBtn.classList.add("active");
+    panel.classList.add("active");
+    loadPointsReport();
+  });
+
+  async function loadPointsReport() {
+    const box = document.getElementById("hamiAdminPointsReport");
+    if (!box) return;
+    const r = await fetch("/api/admin/points/report");
+    if (!r.ok) return;
+    const d = await r.json().catch(() => ({}));
+    const rewards = d.rewards || [];
+    const reds = d.recentRedemptions || [];
+    box.innerHTML = `
+      <div style="margin-bottom:12px;">
+        <strong>Active Point Rewards:</strong>
+        ${rewards.map(w => `<div style="padding:6px 0;border-bottom:1px solid #f1f5f9;"><strong>${window.hamiEsc(w.title)}</strong> (${window.hamiEsc(w.reward_value)}) — <span style="color:#b45309;font-weight:700;">${w.points_cost} pts</span> · Redeemed: <strong>${w.total_redeemed}</strong></div>`).join("") || " None"}
+      </div>
+      <div>
+        <strong>Recent Redeemed Vouchers:</strong>
+        ${reds.map(x => `<div style="padding:6px 0;border-bottom:1px solid #f1f5f9;"><code>${window.hamiEsc(x.voucher_code)}</code> · ${window.hamiEsc(x.title)} (${x.points_spent} pts) — ${window.hamiEsc(x.full_name || x.email || "User")}</div>`).join("") || " None yet"}
+      </div>
+    `;
+  }
+
+  document.getElementById("hamiCreatePointRewardForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById("hamiAdminPointsStatus");
+    const body = Object.fromEntries(new FormData(e.target).entries());
+    const r = await fetch("/api/admin/points/rewards", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) {
+      e.target.reset();
+      msg.style.color = "#15803d";
+      msg.textContent = "✅ Point reward created.";
+      loadPointsReport();
+    } else {
+      msg.style.color = "#dc2626";
+      msg.textContent = "❌ " + (d.error || "Error creating reward");
+    }
+  });
+
+  document.getElementById("hamiGrantPointsForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById("hamiAdminPointsStatus");
+    const body = Object.fromEntries(new FormData(e.target).entries());
+    const r = await fetch("/api/admin/points/grant", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) {
+      e.target.reset();
+      msg.style.color = "#15803d";
+      msg.textContent = `✅ Granted points to ${d.user}. New balance: ${d.points_balance} pts.`;
+      loadPointsReport();
+    } else {
+      msg.style.color = "#dc2626";
+      msg.textContent = "❌ " + (d.error || "Error granting points");
+    }
+  });
+})();
+</script>
+
+
+<script id="hami-admin-xss-guard">
+window.hamiEsc = function(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(m) {
+    return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m];
+  });
+};
+window.hamiSafeUrl = function(u) {
+  var s = String(u || "").trim();
+  return /^https?:\/\//i.test(s) ? s : "";
+};
+</script>
+
+</body>
+</html>
